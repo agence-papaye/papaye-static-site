@@ -1,0 +1,1787 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>PAPAYE — L'agence 100% jus de com</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,700;0,900;1,700&family=DM+Sans:wght@300;400;500&family=Outfit:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --papaye: #FFCC00;
+    --papaye-light: #FFE066;
+    --papaye-soft: #FFF3BF;
+    --noir: #000000;
+    --noir-soft: #111111;
+    --noir-mid: #1B1B1B;
+    --cream: #FFFDF5;
+    --ecru: #FFF8E1;
+    --blanc: #FFFFFF;
+    --gris: rgba(0,0,0,0.55);
+    --gris-light: rgba(255,255,255,0.6);
+    --accent: #FFCC00;
+  }
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  body {
+    font-family: 'DM Sans', sans-serif;
+    background: var(--noir);
+    overflow: hidden;
+    width: 100vw;
+    height: 100vh;
+    cursor: none;
+  }
+
+  /* Custom cursor */
+  .cursor {
+    width: 20px; height: 20px;
+    background: var(--papaye);
+    border-radius: 50%;
+    position: fixed;
+    pointer-events: none;
+    z-index: 9999;
+    transform: translate(-50%, -50%);
+    transition: transform 0.1s, width 0.2s, height 0.2s, background 0.2s;
+    mix-blend-mode: difference;
+  }
+
+  /* Slides container */
+  .slides {
+    width: 100vw;
+    height: 100vh;
+    position: relative;
+  }
+
+  .slide {
+    position: absolute;
+    inset: 0;
+    display: flex;
+    opacity: 0;
+    pointer-events: none;
+    transition: opacity 0.7s ease, transform 0.7s ease;
+    transform: translateY(30px);
+    overflow: hidden;
+  }
+
+  .slide.active {
+    opacity: 1;
+    pointer-events: all;
+    transform: translateY(0);
+  }
+
+  .slide.exit {
+    opacity: 0;
+    transform: translateY(-30px);
+    pointer-events: none;
+  }
+
+  /* Navigation */
+  .nav {
+    position: fixed;
+    bottom: 36px;
+    left: 50%;
+    transform: translateX(-50%);
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    z-index: 1000;
+    background: rgba(0,0,0,0.6);
+    backdrop-filter: blur(12px);
+    padding: 10px 20px;
+    border-radius: 50px;
+    border: 1px solid rgba(255,204,0,0.28);
+  }
+
+  .dot {
+    width: 6px; height: 6px;
+    border-radius: 50%;
+    background: rgba(255,255,255,0.3);
+    cursor: pointer;
+    transition: all 0.3s;
+  }
+
+  .dot.active {
+    width: 24px;
+    border-radius: 3px;
+    background: var(--papaye);
+  }
+
+  .nav-btn {
+    background: none;
+    border: none;
+    color: rgba(255,255,255,0.6);
+    font-size: 18px;
+    cursor: pointer;
+    padding: 4px 8px;
+    transition: color 0.2s;
+  }
+
+  .nav-btn:hover { color: var(--papaye); }
+
+  /* Progress bar */
+  .progress {
+    position: fixed;
+    top: 0; left: 0;
+    height: 3px;
+    background: var(--papaye);
+    transition: width 0.5s ease;
+    z-index: 1000;
+  }
+
+  /* Slide counter */
+  .counter {
+    position: fixed;
+    top: 28px;
+    right: 36px;
+    font-family: 'Outfit', sans-serif;
+    font-size: 14px;
+    font-weight: 700;
+    letter-spacing: 2px;
+    color: rgba(255,255,255,0.45);
+    z-index: 1000;
+  }
+
+  /* ===========================
+     SLIDE 1 — HERO
+  =========================== */
+  #slide-1 {
+    background: var(--noir);
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+  }
+
+  #slide-1 .bg-pattern {
+    position: absolute;
+    inset: 0;
+    background-image:
+      radial-gradient(circle at 20% 50%, rgba(255,204,0,0.16) 0%, transparent 50%),
+      radial-gradient(circle at 80% 20%, rgba(255,224,102,0.12) 0%, transparent 40%);
+  }
+
+  #slide-1 .fruit-bg {
+    position: absolute;
+    right: -80px; top: -80px;
+    width: 500px; height: 500px;
+    background: radial-gradient(circle, var(--papaye) 0%, rgba(255,204,0,0) 70%);
+    opacity: 0.14;
+    border-radius: 50%;
+  }
+
+  #slide-1 .logo-mark {
+    position: relative;
+    width: 120px; height: 120px;
+    background: var(--papaye);
+    border-radius: 60% 40% 50% 50% / 60% 50% 50% 40%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin-bottom: 32px;
+    animation: float 4s ease-in-out infinite;
+    box-shadow: 0 20px 60px rgba(255,204,0,0.35);
+  }
+
+  @keyframes float {
+    0%, 100% { transform: translateY(0) rotate(-2deg); }
+    50% { transform: translateY(-12px) rotate(2deg); }
+  }
+
+  #slide-1 .logo-mark span {
+    font-family: 'Outfit', sans-serif;
+    font-size: 52px;
+    font-weight: 900;
+    color: var(--noir);
+    letter-spacing: -2px;
+    line-height: 1;
+  }
+
+  #slide-1 h1 {
+    font-family: 'Outfit', sans-serif;
+    font-size: clamp(64px, 10vw, 130px);
+    font-weight: 900;
+    color: var(--blanc);
+    letter-spacing: 4px;
+    text-align: center;
+    line-height: 0.9;
+    position: relative;
+    text-transform: uppercase;
+  }
+
+  #slide-1 h1 .highlight {
+    color: var(--papaye);
+    display: block;
+  }
+
+  #slide-1 .tagline {
+    font-family: 'Outfit', sans-serif;
+    font-size: 26px;
+    color: rgba(255,255,255,0.58);
+    letter-spacing: 6px;
+    text-transform: uppercase;
+    margin-top: 24px;
+    text-align: center;
+  }
+
+  #slide-1 .scroll-hint {
+    position: absolute;
+    bottom: 100px;
+    left: 50%;
+    transform: translateX(-50%);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 8px;
+    color: rgba(255,255,255,0.35);
+    font-size: 12px;
+    letter-spacing: 3px;
+    text-transform: uppercase;
+    animation: bounce 2s ease-in-out infinite;
+  }
+
+  @keyframes bounce {
+    0%, 100% { transform: translateX(-50%) translateY(0); }
+    50% { transform: translateX(-50%) translateY(6px); }
+  }
+
+  /* ===========================
+     SLIDE 2 — ADN
+  =========================== */
+  #slide-2 {
+    background: var(--cream);
+    align-items: stretch;
+  }
+
+  #slide-2 .left-panel {
+    width: 45%;
+    background: var(--papaye);
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    padding: 60px;
+    position: relative;
+    overflow: hidden;
+  }
+
+  #slide-2 .left-panel::before {
+    content: '';
+    position: absolute;
+    bottom: -60px; right: -60px;
+    width: 300px; height: 300px;
+    background: rgba(255,255,255,0.18);
+    border-radius: 50%;
+  }
+
+  #slide-2 .left-panel .big-letter {
+    font-family: 'Outfit', sans-serif;
+    font-weight: 900;
+    font-size: 220px;
+    color: rgba(0,0,0,0.12);
+    line-height: 1;
+    position: absolute;
+    bottom: -20px; left: 20px;
+    pointer-events: none;
+  }
+
+  #slide-2 .left-panel h2 {
+    font-family: 'Playfair Display', serif;
+    font-size: 52px;
+    color: var(--noir);
+    line-height: 1.1;
+    position: relative;
+    z-index: 1;
+  }
+
+  #slide-2 .left-panel p {
+    font-size: 17px;
+    color: rgba(0,0,0,0.8);
+    margin-top: 20px;
+    line-height: 1.7;
+    position: relative;
+    z-index: 1;
+    font-weight: 300;
+  }
+
+  #slide-2 .right-panel {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    padding: 60px 70px;
+    gap: 28px;
+    background: var(--cream);
+  }
+
+  #slide-2 .pill {
+    display: inline-flex;
+    align-items: center;
+    gap: 14px;
+    padding: 18px 28px;
+    background: var(--blanc);
+    border-radius: 100px;
+    box-shadow: 0 4px 20px rgba(0,0,0,0.06);
+    border: 1px solid rgba(0,0,0,0.06);
+    transition: transform 0.2s, box-shadow 0.2s;
+  }
+
+  #slide-2 .pill:hover {
+    transform: translateX(8px);
+    box-shadow: 0 8px 30px rgba(0,0,0,0.1);
+  }
+
+  #slide-2 .pill .icon {
+    width: 44px; height: 44px;
+    background: var(--papaye);
+    color: var(--noir);
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 20px;
+    flex-shrink: 0;
+  }
+
+  #slide-2 .pill .text strong {
+    display: block;
+    font-size: 16px;
+    color: var(--noir);
+    font-weight: 600;
+  }
+
+  #slide-2 .pill .text span {
+    font-size: 13px;
+    color: rgba(0,0,0,0.55);
+  }
+
+  /* ===========================
+     SLIDE 3 — TERRITOIRE
+  =========================== */
+  #slide-3 {
+    background: var(--noir);
+    justify-content: center;
+    align-items: center;
+    flex-direction: column;
+    text-align: center;
+  }
+
+  #slide-3 .map-visual {
+    position: absolute;
+    inset: 0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    opacity: 0.1;
+  }
+
+  #slide-3 .map-visual svg {
+    width: 70%;
+    height: 70%;
+  }
+
+  #slide-3 .location-badge {
+    background: var(--papaye);
+    color: var(--noir);
+    font-family: 'Outfit', sans-serif;
+    font-size: 15px;
+    font-weight: 800;
+    letter-spacing: 4px;
+    padding: 10px 24px;
+    border-radius: 50px;
+    margin-bottom: 28px;
+    display: inline-block;
+    text-transform: uppercase;
+  }
+
+  #slide-3 h2 {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(40px, 6vw, 80px);
+    color: var(--blanc);
+    line-height: 1.1;
+    max-width: 700px;
+    position: relative;
+    z-index: 1;
+  }
+
+  #slide-3 h2 em {
+    color: var(--papaye);
+    font-style: italic;
+  }
+
+  #slide-3 p {
+    font-size: 18px;
+    color: rgba(255,255,255,0.68);
+    margin-top: 24px;
+    max-width: 500px;
+    line-height: 1.7;
+    position: relative;
+    z-index: 1;
+  }
+
+  #slide-3 .stats-row {
+    display: flex;
+    gap: 60px;
+    margin-top: 52px;
+    position: relative;
+    z-index: 1;
+  }
+
+  #slide-3 .stat {
+    text-align: center;
+  }
+
+  #slide-3 .stat .number {
+    font-family: 'Outfit', sans-serif;
+    font-weight: 900;
+    font-size: 56px;
+    color: var(--papaye);
+    line-height: 1;
+  }
+
+  #slide-3 .stat .label {
+    font-size: 13px;
+    color: rgba(255,255,255,0.48);
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    margin-top: 6px;
+  }
+
+  /* ===========================
+     SLIDE 4 — EXPERTISES
+  =========================== */
+  #slide-4 {
+    background: var(--papaye);
+    flex-direction: column;
+    justify-content: center;
+    padding: 60px 80px;
+  }
+
+  #slide-4 .section-label {
+    font-family: 'Outfit', sans-serif;
+    font-weight: 800;
+    font-size: 13px;
+    letter-spacing: 5px;
+    color: var(--blanc);
+    margin-bottom: 16px;
+    text-transform: uppercase;
+  }
+
+  #slide-4 h2 {
+    font-family: 'Playfair Display', serif;
+    font-size: 52px;
+    color: var(--noir);
+    margin-bottom: 48px;
+    line-height: 1.1;
+  }
+
+  #slide-4 .expertises-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 20px;
+  }
+
+  #slide-4 .expertise-card {
+    background: var(--blanc);
+    border-radius: 20px;
+    padding: 28px 24px;
+    position: relative;
+    overflow: hidden;
+    transition: transform 0.3s, box-shadow 0.3s;
+    cursor: default;
+    border: 1px solid rgba(0,0,0,0.06);
+  }
+
+  #slide-4 .expertise-card::before {
+    content: '';
+    position: absolute;
+    bottom: 0; left: 0; right: 0;
+    height: 4px;
+    background: var(--noir);
+    transform: scaleX(0);
+    transition: transform 0.3s;
+    transform-origin: left;
+  }
+
+  #slide-4 .expertise-card:hover {
+    transform: translateY(-6px);
+    box-shadow: 0 20px 50px rgba(0,0,0,0.1);
+  }
+
+  #slide-4 .expertise-card:hover::before {
+    transform: scaleX(1);
+  }
+
+  #slide-4 .expertise-card .emoji {
+    font-size: 36px;
+    margin-bottom: 16px;
+    display: block;
+  }
+
+  #slide-4 .expertise-card h3 {
+    font-size: 20px;
+    color: var(--noir);
+    font-weight: 700;
+    margin-bottom: 10px;
+  }
+
+  #slide-4 .expertise-card p {
+    font-size: 13px;
+    color: rgba(0,0,0,0.6);
+    line-height: 1.6;
+  }
+
+  /* ===========================
+     SLIDE 5 — APPROCHE
+  =========================== */
+  #slide-5 {
+    background: var(--noir);
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    padding: 60px 80px;
+    text-align: center;
+  }
+
+  #slide-5 .section-label {
+    font-family: 'Outfit', sans-serif;
+    font-weight: 800;
+    font-size: 13px;
+    letter-spacing: 5px;
+    color: var(--papaye);
+    margin-bottom: 16px;
+    text-transform: uppercase;
+  }
+
+  #slide-5 h2 {
+    font-family: 'Playfair Display', serif;
+    font-size: 50px;
+    color: var(--blanc);
+    margin-bottom: 56px;
+    line-height: 1.1;
+  }
+
+  #slide-5 .steps {
+    display: flex;
+    gap: 0;
+    max-width: 900px;
+    width: 100%;
+    position: relative;
+  }
+
+  #slide-5 .steps::before {
+    content: '';
+    position: absolute;
+    top: 36px;
+    left: 10%;
+    right: 10%;
+    height: 2px;
+    background: rgba(255,204,0,0.28);
+  }
+
+  #slide-5 .step {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 16px;
+    padding: 0 12px;
+  }
+
+  #slide-5 .step .num {
+    width: 72px; height: 72px;
+    background: var(--papaye);
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-family: 'Outfit', sans-serif;
+    font-weight: 900;
+    font-size: 28px;
+    color: var(--noir);
+    position: relative;
+    z-index: 1;
+    box-shadow: 0 8px 24px rgba(255,204,0,0.28);
+  }
+
+  #slide-5 .step h3 {
+    font-size: 18px;
+    font-weight: 700;
+    color: var(--blanc);
+  }
+
+  #slide-5 .step p {
+    font-size: 13px;
+    color: rgba(255,255,255,0.5);
+    line-height: 1.6;
+  }
+
+  #slide-5 .promise {
+    margin-top: 52px;
+    background: rgba(255,204,0,0.1);
+    border: 1px solid rgba(255,204,0,0.28);
+    border-radius: 16px;
+    padding: 24px 40px;
+    font-size: 16px;
+    color: rgba(255,255,255,0.85);
+    max-width: 600px;
+  }
+
+/* ===========================
+   SLIDE 6 — RÉALISATIONS
+=========================== */
+
+#slide-6 {
+  background: var(--noir);
+  flex-direction: column;
+  padding: 50px 80px;
+  justify-content: center;
+}
+
+/* TITRE SECTION */
+
+#slide-6 .section-label {
+  font-family: 'Outfit', sans-serif;
+  font-weight: 800;
+  font-size: 13px;
+  letter-spacing: 5px;
+  color: var(--papaye);
+  margin-bottom: 14px;
+  text-transform: uppercase;
+}
+
+#slide-6 h2 {
+  font-family: 'Playfair Display', serif;
+  font-size: 48px;
+  color: var(--blanc);
+  margin-bottom: 40px;
+}
+
+/* GRID PROJETS */
+
+#slide-6 .projects {
+  display: grid;
+  grid-template-columns: 1.5fr 1fr 1fr;
+  gap: 18px;
+}
+
+/* BLOCS PROJETS */
+
+#slide-6 .project {
+  border-radius: 16px;
+  overflow: hidden;
+  position: relative;
+  cursor: default;
+  transition: transform 0.3s ease;
+  aspect-ratio: 16 / 9;
+}
+
+#slide-6 .project:hover {
+  transform: scale(1.03);
+}
+
+/* GRAND PROJET */
+
+#slide-6 .project.big {
+  grid-row: span 2;
+  aspect-ratio: auto;
+}
+
+/* IMAGE BACKGROUND */
+
+#slide-6 .project-bg {
+  width: 100%;
+  height: 100%;
+  display: flex;
+  align-items: flex-end;
+  padding: 20px;
+  position: relative;
+
+  background-size: cover;
+  background-position: center;
+  background-repeat: no-repeat;
+}
+
+/* LABEL PROJET */
+
+#slide-6 .project .label {
+  background: rgba(0,0,0,0.65);
+  backdrop-filter: blur(8px);
+  color: var(--blanc);
+  font-size: 13px;
+  padding: 8px 14px;
+  border-radius: 8px;
+  position: absolute;
+  bottom: 14px;
+  left: 14px;
+}
+
+#slide-6 .project .label strong {
+  display: block;
+  font-size: 15px;
+  margin-bottom: 2px;
+}
+
+/* TAG CATÉGORIE */
+
+#slide-6 .project .tag {
+  position: absolute;
+  top: 14px;
+  right: 14px;
+  background: var(--papaye);
+  color: var(--noir);
+  font-size: 11px;
+  font-weight: 800;
+  padding: 4px 10px;
+  border-radius: 4px;
+  letter-spacing: 1px;
+  text-transform: uppercase;
+}
+
+
+/* ===========================
+   RESPONSIVE TABLETTE
+=========================== */
+
+@media (max-width: 1000px) {
+
+  #slide-6 {
+    padding: 50px 40px;
+  }
+
+  #slide-6 .projects {
+    grid-template-columns: 1fr 1fr;
+  }
+
+}
+
+
+/* ===========================
+   RESPONSIVE MOBILE
+=========================== */
+
+@media (max-width: 768px) {
+
+  #slide-6 {
+    padding: 40px 24px;
+  }
+
+  #slide-6 h2 {
+    font-size: 34px;
+  }
+
+  #slide-6 .projects {
+    grid-template-columns: 1fr;
+    gap: 16px;
+  }
+
+  #slide-6 .project {
+    aspect-ratio: 4 / 3;
+  }
+
+  #slide-6 .project.big {
+    grid-row: auto;
+  }
+
+  #slide-6 .project-bg {
+    padding: 16px;
+  }
+
+}
+
+/* ===========================
+   SLIDE 7 — ÉQUIPE
+=========================== */
+#slide-7 {
+  background: var(--cream);
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  padding: 50px 80px;
+}
+
+#slide-7 .section-label {
+  font-family: 'Outfit', serif;
+  font-weight: 800;
+  font-size: 13px;
+  letter-spacing: 5px;
+  color: var(--papaye);
+  margin-bottom: 14px;
+  text-align: center;
+  text-transform: uppercase;
+}
+
+#slide-7 h2 {
+  font-family: 'Playfair Display', serif;
+  font-size: 48px;
+  color: var(--noir);
+  margin-bottom: 64px;
+  text-align: center;
+}
+
+#slide-7 .team {
+  display: flex;
+  gap: 60px;
+  justify-content: center;
+  align-items: flex-start;
+}
+
+#slide-7 .member {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 14px;
+  width: 200px;
+}
+
+#slide-7 .avatar {
+  width: 200px;
+  height: 200px;
+  border-radius: 
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 36px;
+  position: relative;
+  flex-shrink: 0;
+}
+
+#slide-7 .avatar::after {
+  content: '';
+  position: absolute;
+  inset: -2px;
+  border-radius: 50%;
+  border: 2px solid var(--papaye);
+  opacity: 0;
+  transition: opacity 0.3s;
+}
+
+#slide-7 .member:hover .avatar::after {
+  opacity: 1;
+}
+
+#slide-7 .member .name {
+  font-size: 17px;
+  font-weight: 700;
+  color: var(--noir);
+  text-align: center;
+}
+
+#slide-7 .member .role {
+  font-size: 13px;
+  color: #A67C00;
+  text-align: center;
+  font-weight: 600;
+}
+
+#slide-7 .member .skills-tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px;
+  justify-content: center;
+}
+
+#slide-7 .member .skills-tags span {
+  background: rgba(0,0,0,0.06);
+  color: rgba(0,0,0,0.65);
+  font-size: 11px;
+  padding: 3px 8px;
+  border-radius: 4px;
+}
+
+#slide-7 .phrase-main {
+  display: block;
+  text-align: center;
+  max-width: 700px;
+  margin: 0 auto 20px auto;
+  font-size: 25px;
+  font-weight: 700;
+  line-height: 1.2;
+}
+
+#slide-7 .phrase {
+  display: block;
+  text-align: center;
+  max-width: 700px;
+  margin: 0 auto;
+  font-size: 17px;
+  line-height: 1.5;
+}
+
+  /* ===========================
+     SLIDE 8 — VALEURS
+  =========================== */
+  #slide-8 {
+    background: var(--papaye);
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    padding: 60px 80px;
+    text-align: center;
+    position: absolute;
+    overflow: hidden;
+  }
+
+  #slide-8 .section-label {
+    font-family: 'Outfit', sans-serif;
+    font-weight: 800;
+    font-size: 13px;
+    letter-spacing: 5px;
+    color: rgba(0,0,0,0.55);
+    margin-bottom: 14px;
+    text-transform: uppercase;
+  }
+
+  #slide-8 h2 {
+    font-family: 'Playfair Display', serif;
+    font-size: 52px;
+    color: var(--noir);
+    margin-bottom: 48px;
+  }
+
+  #slide-8 .values {
+    display: flex;
+    gap: 24px;
+    position: relative;
+    z-index: 1;
+  }
+
+  #slide-8 .value {
+    background: rgb(246, 243, 243);
+    backdrop-filter: blur(10px);
+    border: 1px solid rgba(0,0,0,0.08);
+    border-radius: 20px;
+    padding: 28px 24px;
+    width: 200px;
+    transition: background 0.3s, transform 0.2s;
+  }
+
+  #slide-8 .value:hover {
+    background: rgba(255,255,255,0.32);
+    transform: translateY(-6px);
+  }
+
+  #slide-8 .value .icon {
+    font-size: 36px;
+    margin-bottom: 12px;
+    display: block;
+  }
+
+  #slide-8 .value h3 {
+    font-size: 18px;
+    font-weight: 800;
+    color: var(--noir);
+    margin-bottom: 8px;
+  }
+
+  #slide-8 .value p {
+    font-size: 13px;
+    color: rgba(0,0,0,0.72);
+    line-height: 1.5;
+  }
+
+  /* ===========================
+     SLIDE 9 — CLIENTS
+  =========================== */
+  #slide-9 {
+    background: var(--noir);
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    padding: 60px 80px;
+    text-align: center;
+  }
+
+  #slide-9 .section-label {
+    font-family: 'Outfit', sans-serif;
+    font-weight: 800;
+    font-size: 13px;
+    letter-spacing: 5px;
+    color: var(--papaye);
+    margin-bottom: 14px;
+    text-transform: uppercase;
+  }
+
+  #slide-9 h2 {
+    font-family: 'Playfair Display', serif;
+    font-size: 48px;
+    color: var(--blanc);
+    margin-bottom: 48px;
+  }
+
+  #slide-9 .clients-grid {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 16px;
+    max-width: 800px;
+    width: 100%;
+    margin-bottom: 48px;
+  }
+
+  #slide-9 .client-chip {
+    background: rgba(255,255,255,0.06);
+    border: 1px solid rgba(255,255,255,0.12);
+    border-radius: 12px;
+    padding: 18px 16px;
+    color: rgba(255,255,255,0.84);
+    font-size: 14px;
+    font-weight: 500;
+    transition: background 0.2s, border-color 0.2s, color 0.2s;
+  }
+
+  #slide-9 .client-chip:hover {
+    background: rgba(255,204,0,0.14);
+    border-color: rgba(255,204,0,0.42);
+    color: var(--blanc);
+  }
+
+  #slide-9 .testimonial {
+    max-width: 800px;
+    background: rgba(255,204,0,0.1);
+    border-left: 4px solid var(--papaye);
+    padding: 24px 32px;
+    text-align: left;
+    border-radius: 0 12px 12px 0;
+  }
+
+  #slide-9 .testimonial blockquote {
+    font-size: 16px;
+    color: rgba(255,255,255,0.84);
+    font-style: italic;
+    line-height: 1.7;
+    margin-bottom: 12px;
+  }
+
+  #slide-9 .testimonial cite {
+    font-size: 13px;
+    color: var(--papaye);
+    font-style: normal;
+    font-weight: 700;
+  }
+  /* Grille logos */
+.clients-grid{
+  display:grid;
+  grid-template-columns:repeat(auto-fit,minmax(160px,1fr));
+  gap:40px;
+  align-items:center;
+  justify-items:center;
+}
+
+/* Carte logo */
+.client-card{
+  display:flex;
+  align-items:center;
+  justify-content:center;
+}
+
+/* Logo */
+.client-card img{
+  width:auto;
+  object-fit:contain;
+}
+
+/* Tailles */
+.clients-grid.size-sm img{ height:70px; }
+.clients-grid.size-md img{ height:100px; }
+.clients-grid.size-lg img{ height:130px; }
+.clients-grid.size-xl img{ height:160px; }
+
+  /* ===========================
+     SLIDE 10 — CTA FINAL
+  =========================== */
+
+  
+  #slide-10 {
+    background: var(--noir);
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    text-align: center;
+    position: absolute;
+    overflow: hidden;
+
+  }
+
+  #slide-10 .glow {
+    position: absolute;
+    width: 600px; height: 600px;
+    background: radial-gradient(circle, rgba(255,204,0,0.2) 0%, transparent 70%);
+    border-radius: 50%;
+    top: 50%; left: 50%;
+    transform: translate(-50%, -50%);
+    animation: pulse 3s ease-in-out infinite;
+  }
+
+  @keyframes pulse {
+    0%, 100% { transform: translate(-50%, -50%) scale(1); opacity: 0.8; }
+    50% { transform: translate(-50%, -50%) scale(1.1); opacity: 0.5; }
+  }
+
+  #slide-10 .logo-final {
+    width: 80px; height: 80px;
+    background: var(--noir);
+    border-radius: 60% 40% 50% 50% / 60% 50% 50% 40%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin: 0 auto 28px;
+    position: relative;
+    z-index: 1;
+    box-shadow: 0 16px 50px rgba(0, 0, 0, 0.35);
+    max-width: 220px;
+    height: auto;
+    margin-bottom: 30px;
+}
+  
+
+  #slide-10 .logo-final span {
+    font-family: 'Outfit', sans-serif;
+    font-size: 36px;
+    color: var(--noir);
+  }
+
+  #slide-10 h2 {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(40px, 6vw, 72px);
+    color: var(--blanc);
+    line-height: 1.1;
+    margin-bottom: 20px;
+    position: relative;
+    z-index: 1;
+  }
+
+  #slide-10 h2 em {
+    color: var(--papaye);
+    font-style: italic;
+  }
+
+  #slide-10 p {
+    font-size: 18px;
+    color: rgba(255,255,255,0.58);
+    margin-bottom: 44px;
+    max-width: 480px;
+    line-height: 1.7;
+    position: relative;
+    z-index: 1;
+  }
+
+  #slide-10 .contacts {
+    display: flex;
+    gap: 20px;
+    position: relative;
+    z-index: 1;
+    flex-wrap: wrap;
+    justify-content: center;
+  }
+
+  #slide-10 .contact-btn {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    padding: 16px 28px;
+    border-radius: 50px;
+    font-size: 15px;
+    font-weight: 600;
+    text-decoration: none;
+    transition: transform 0.2s, box-shadow 0.2s;
+    cursor: pointer;
+    border: none;
+  }
+
+  #slide-10 .contact-btn.primary {
+    background: var(--papaye);
+    color: var(--noir);
+    box-shadow: 0 8px 30px rgba(255,204,0,0.28);
+  }
+
+  #slide-10 .contact-btn.secondary {
+    background: rgba(255,255,255,0.08);
+    color: rgba(255,255,255,0.84);
+    border: 1px solid rgba(255,255,255,0.15);
+  }
+
+  #slide-10 .contact-btn:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 14px 40px rgba(255,204,0,0.3);
+  }
+
+  #slide-10 .address {
+    margin-top: 40px;
+    font-size: 13px;
+    color: rgba(255,255,255,0.34);
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    position: relative;
+    z-index: 1;
+  }
+
+  #slide-10 .address span {
+    color: var(--papaye);
+  }
+
+  /* Slide-in animation helpers */
+  .slide-content { opacity: 0; transform: translateY(20px); }
+  .slide.active .slide-content {
+    animation: slideIn 0.6s ease forwards;
+  }
+  .slide.active .slide-content:nth-child(2) { animation-delay: 0.1s; }
+  .slide.active .slide-content:nth-child(3) { animation-delay: 0.2s; }
+  .slide.active .slide-content:nth-child(4) { animation-delay: 0.3s; }
+  .slide.active .slide-content:nth-child(5) { animation-delay: 0.4s; }
+
+  @keyframes slideIn {
+    to { opacity: 1; transform: translateY(0); }
+  }
+
+  /* Keyboard hint */
+  .key-hint {
+    position: fixed;
+    top: 28px;
+    left: 36px;
+    font-size: 11px;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    color: rgba(255,255,255,0.24);
+    z-index: 1000;
+  }
+
+  /* Responsive */
+  @media (max-width: 1100px) {
+    #slide-4 .expertises-grid,
+    #slide-9 .clients-grid {
+      grid-template-columns: repeat(2, 1fr);
+    }
+
+    #slide-7 .team,
+    #slide-8 .values,
+    #slide-3 .stats-row {
+      flex-wrap: wrap;
+    }
+  }
+
+  @media (max-width: 768px) {
+    .counter,
+    .key-hint {
+      display: none;
+    }
+
+    #slide-2 {
+      flex-direction: column;
+    }
+
+    #slide-2 .left-panel {
+      width: 100%;
+      min-height: 40vh;
+    }
+
+    #slide-4,
+    #slide-5,
+    #slide-6,
+    #slide-7,
+    #slide-8,
+    #slide-9 {
+      padding: 40px 24px;
+    }
+
+    #slide-4 .expertises-grid,
+    #slide-9 .clients-grid,
+    #slide-6 .projects {
+      grid-template-columns: 1fr;
+    }
+
+    #slide-6 .projects {
+      grid-template-rows: auto;
+    }
+
+    #slide-6 .project.big {
+      grid-row: auto;
+    }
+
+    #slide-5 .steps,
+    #slide-7 .team,
+    #slide-8 .values,
+    #slide-3 .stats-row {
+      flex-direction: column;
+      gap: 20px;
+    }
+
+    #slide-5 .steps::before {
+      display: none;
+    }
+  }
+</style>
+</head>
+<body>
+
+<div class="cursor" id="cursor"></div>
+<div class="progress" id="progress"></div>
+<div class="counter" id="counter">01 / 10</div>
+<div class="key-hint">← → ou clic pour naviguer</div>
+
+<!-- SLIDES -->
+<div class="slides" id="slides">
+
+  <!-- SLIDE 1 — HERO -->
+  <div class="slide active" id="slide-1">
+    <div class="bg-pattern"></div>
+    <div class="fruit-bg"></div>
+    <div class="logo-mark slide-content"><span>P</span></div>
+    <h1 class="slide-content"><span class="highlight"><PAPAYE></span></h1>  
+    <p class="tagline slide-content"><img src="https://static.wixstatic.com/shapes/0e5ae9_762ec0b1898544709f615c06b28cda5f.svg" width="400" alt="Papaye" title="Papaye"/> </p>
+    <div class="scroll-hint">
+      <span>Découvrir</span>
+      <svg width="16" height="16" viewBox="0 0 16 16" fill="none">
+        <path d="M8 3v10M3 8l5 5 5-5" stroke="rgba(255,255,255,0.4)" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+      </svg>
+    </div>
+  </div>
+
+  <!-- SLIDE 2 — ADN -->
+  <div class="slide" id="slide-2">
+    <div class="left-panel">
+      <div class="big-letter">A</div>
+      <h2 class="slide-content">ADN<br>de l'agence</h2>
+      <p class="slide-content">Nous croyons qu’une marque forte naît d’une idée claire, d’un design exigeant et d’une stratégie bien pensée : chez Papaye, nous cultivons les trois.</strong>, notre obsession, notre terrain de jeu quotidien.</p>
+    </div>
+    <div class="right-panel">
+      <div class="pill slide-content">
+        <span class="emoji"><img src="https://static.wixstatic.com/shapes/0e5ae9_1b9b61f6e89e4ac7affc8a7739b1834d.svg" width="100px" alt="" /></span>
+        <div class="text">
+          <strong>Stratégie</strong>
+          <span>Parce que chaque entreprise est unique, nous construisons des stratégies de communication sur mesure, pensées pour positionner votre marque efficacement sur son marché. Notre démarche est simple : définir clairement vos cibles, vos objectifs et les canaux les plus pertinents, tout en mettant en valeur ce qui vous distingue vraiment.</span>
+        </div>
+      </div>
+      <div class="pill slide-content">
+        <span class="emoji"><img src="https://static.wixstatic.com/shapes/0e5ae9_7b9aeafb940e4554b7c25b555d1edd00.svg" width="100px" alt="" /></span>
+        <div class="text">
+          <strong>Créativité</strong>
+          <span>Née de la rencontre de deux expertises complémentaires, stratégie de marque et direction artistique, notre approche repose sur une conviction simple : une idée ne vaut que si elle est juste, et une forme ne vaut que si elle porte un sens.
+
+C'est pourquoi chaque projet démarre par une analyse solide, avant que la créativité ne se glisse partout : identité visuelle, packaging, publicité, digital et édition.</span>
+        </div>
+      </div>
+      <div class="pill slide-content">
+        <span class="emoji"><img src="https://static.wixstatic.com/shapes/0e5ae9_2641838946d043729b0f5fdb4c7cb32d.svg" width="100px" alt="" /></span>
+        <div class="text">
+          <strong>Proximité</strong>
+          <span>La relation client n'est pas une étape du process, c'est le cœur du projet. Chaque collaboration est une rencontre, menée dans la convivialité, la transparence et la confiance. Nos clients ne sont pas des dossiers, ce sont des partenaires. On ne vous livre pas une prestation, on vous accompagne.</span>
+        </div>
+      </div>
+      <div class="pill slide-content">
+        <span class="emoji"><img src="https://static.wixstatic.com/shapes/0e5ae9_2abc8a365ef64f2693ee3b3eaa213cad.svg" width="100px" alt="" /></span>
+        <div class="text">
+          <strong>Réactivité</strong>
+          <span>Installée à Vertou, l'agence est taillée pour répondre vite, sans sacrifier la qualité. Pas de circuit de validation alambiqué : quand vous avez une urgence ou une opportunité à saisir, nous répondons, nous comprenons, nous agissons.
+
+Réactif ne veut pas dire précipité. Chez PAPAYE, vitesse rime toujours avec justesse.</span>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- SLIDE 3 — TERRITOIRE -->
+  <div class="slide" id="slide-3">
+    <div class="map-visual">
+      <svg viewBox="0 0 400 300" fill="none" xmlns="http://www.w3.org/2000/svg">
+        <circle cx="200" cy="150" r="120" stroke="rgba(255,204,0,0.5)" stroke-width="1" stroke-dasharray="4 4"/>
+        <circle cx="200" cy="150" r="80" stroke="rgba(255,204,0,0.4)" stroke-width="1"/>
+        <circle cx="200" cy="150" r="40" stroke="rgba(255,204,0,0.6)" stroke-width="1.5"/>
+        <circle cx="200" cy="150" r="8" fill="rgba(255,204,0,0.9)"/>
+      </svg>
+    </div>
+    <div class="location-badge slide-content">📍 Vertou, Loire-Atlantique</div>
+    <h2 class="slide-content">Ancrés <em>ici</em>,<br>rayonnant partout</h2>
+    <p class="slide-content">De Nantes à toute la région, nous faisons grandir les projets au cœur du tissu local. Ce territoire nourrit notre créativité.</p>
+    <div class="stats-row">
+      <div class="stat slide-content">
+        <div class="number">+20</div>
+        <div class="label">Ans d'expérience</div>
+      </div>
+      <div class="stat slide-content">
+        <div class="number">+60</div>
+        <div class="label">Clients accompagnés</div>
+      </div>
+      <div class="stat slide-content">
+        <div class="number">100%</div>
+        <div class="label">Jus de com</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- SLIDE 4 — EXPERTISES -->
+  <div class="slide" id="slide-4">
+    <div class="section-label slide-content">Ce qu'on fait</div>
+    <h2 class="slide-content">Nos expertises, votre impact</h1>
+    <div class="expertises-grid">
+      <div class="expertise-card slide-content">
+        <span class="emoji"><img src="https://static.wixstatic.com/shapes/0e5ae9_1b9b61f6e89e4ac7affc8a7739b1834d.svg" width="100px" alt="" /></span>
+        <h3>Stratégie</h2>
+        <p>Chaque marque a son goût, sa personnalité, son histoire. Notre rôle est d’en révéler toute la saveur en construisant une stratégie claire, pensée pour la faire rayonner.</p>
+      </div>
+      <div class="expertise-card slide-content">
+        <span class="emoji"><img src="https://static.wixstatic.com/shapes/0e5ae9_372625ff49604cb5bbb34d2edfb31f7d.svg" width="100px" alt="" /></span>
+        <h3>Identité</h3>
+        <p>Une marque, ce n’est pas seulement un logo. C’est une personnalité, une vision, une façon de se distinguer. Chez PAPAYE, nous révélons ce qui vous rend unique et le traduisons en un univers visuel clair, cohérent et mémorable.</p>
+      </div>
+      <div class="expertise-card slide-content">
+        <span class="emoji"><img src="https://static.wixstatic.com/shapes/0e5ae9_36f4c22962fa4e44b0be5bd4b8f04a62.svg" width="100px" alt="" /></span>
+        <h3>Publicité</h3>
+        <p>Un message n’a d’impact que s’il est vu, compris et mémorisé. Nous concevons des campagnes publicitaires qui captent l’attention et donnent de l’élan à votre marque. Affichage, digital ou formats multi-supports : chaque création est pensée pour porter votre identité, marquer les esprits et inciter à l’action.</p>
+      </div>
+      <div class="expertise-card slide-content">
+        <span class="emoji"><img src="https://static.wixstatic.com/shapes/0e5ae9_12a1183f01ee43dda9dfa29c26a5d427.svg" width="100px" alt="" /></span>
+        <h3>Packaging</h3>
+        <p>Un bon packaging ne protège pas seulement un produit : il donne envie de le choisir. Nous imaginons des packagings et des étiquettes qui captent l’attention, reflètent votre identité et rendent votre marque immédiatement reconnaissable.</p>
+      </div>
+      <div class="expertise-card slide-content">
+        <span class="emoji"><img src="https://static.wixstatic.com/shapes/0e5ae9_3e174a7242f74ae0a80930cb72b97700.svg" width="100px" alt="" /></span>
+        <h3>Web & digital</h3>
+        <p>Votre présence en ligne est essentielle pour attirer et fidéliser. Nous concevons des sites web sur mesure, avec une interface d’administration claire et adaptée à vos besoins. Chaque site est pensé pour offrir une expérience fluide, engageante et fidèle à votre image de marque.</p>
+      </div>
+      <div class="expertise-card slide-content">
+        <span class="emoji"><img src="https://static.wixstatic.com/shapes/0e5ae9_b2a0a9f7d103427badc1db8a5afa0631.svg" width="100px" alt="" /></span>
+        <h3>Edition</h3>
+        <p>Un support imprimé est souvent la première chose que l’on garde en main. Nous concevons des créations soignées dans les moindres détails — visuels, formats, papiers et finitions — pour prolonger votre identité et laisser une impression durable.</p>
+      </div>
+    </div>
+  </div>
+
+  <!-- SLIDE 5 — APPROCHE -->
+  <div class="slide" id="slide-5">
+    <div class="section-label slide-content">Notre façon de travailler</div>
+    <h2 class="slide-content">Simple, efficace,<br>et sans se prendre le melon</h2>
+    <div class="steps slide-content">
+      <div class="step">
+        <div class="num">01</div>
+        <h3>ON ÉCOUTE</h3>
+        <p>beaucoup, et c'est souvent là, dans ce silence attentif, que germe la meilleure idée.</p>
+      </div>
+      <div class="step">
+        <div class="num">02</div>
+        <h3>ON RÉFLÉCHIT</h3>
+        <p>à l’idée juste, celle qui fait mûrir une marque.</p>
+      </div>
+      <div class="step">
+        <div class="num">03</div>
+        <h3>ON CRÉE</h3>
+        <p>des identités, des campagnes, des packagings et des projets digitaux qui marquent.</p>
+      </div>
+      <div class="step">
+        <div class="num">04</div>
+        <h3>ON FINALISE</h3>
+        <p>une communication qui porte ses fruits.</p>
+      </div>
+    </div>
+    <div class="promise slide-content">
+      Une communication 100% jus de com
+    </div>
+  </div>
+
+  <!-- SLIDE 6 — RÉALISATIONS -->
+  <div class="slide" id="slide-6">
+    <div class="section-label slide-content">Quelques réalisations</div>
+    <h2 class="slide-content">Un cocktail de projets</h2>
+    <div class="projects slide-content">
+      
+      <div class="project big">
+        <a href="https://www.agencepapaye.fr/projets-papaye/alliance" target="_blank">
+        <div class="project-bg"
+           style="background-image:url('https://static.wixstatic.com/media/0e5ae9_9ab523d9943c4e538596765fbcad51b6~mv2.jpg');
+                  background-size:cover;
+                  background-position:center;
+                  background-repeat:no-repeat;">
+            <div class="tag">identité</div>
+          <div class="label">
+            <strong>Alliance</strong>
+            <span>Logotype . identité visuelle</span>
+          </div>
+        </div></a>
+      </div>
+      
+      
+      <div class="project">
+        <a href="https://www.agencepapaye.fr/projets-papaye/openlearn" target="_blank">
+        <div class="project-bg" 
+        style="background-image:url('https://static.wixstatic.com/media/0e5ae9_7cc9d8aa013a4459bc5d00a8db94cbce~mv2.jpg');
+                  background-size:cover;
+                  background-position:center;
+                  background-repeat:no-repeat;">
+          <div class="tag">Digital</div>
+          <div class="label">
+            <strong>Openlearn</strong>
+            <span>Site web . Logotype</span>
+          </div>
+        </div></a>
+      </div>
+      
+      
+      
+      <div class="project">
+        <a href="https://www.agencepapaye.fr/projets-papaye/24h-du-mans" target="_blank">
+        <div class="project-bg" 
+        style="background-image:url('https://static.wixstatic.com/media/0e5ae9_e69cfd69bcf149cab116b39099ff208d~mv2.jpg');
+                  background-size:cover;
+                  background-position:center;
+                  background-repeat:no-repeat;">
+          <div class="tag">Campagne</div>
+          <div class="label">
+            <strong>24H du Mans</strong>
+            <span>Affiche · Annonce presse . Goodies</span>
+          </div>
+        </div></a>
+      </div>
+      
+      
+      
+      <div class="project">
+        <a href="https://www.agencepapaye.fr/projets-papaye/bois-joly-sans-alcool" target="_blank">
+        <div class="project-bg" 
+        style="background-image:url('https://static.wixstatic.com/media/0e5ae9_5c8b879ac6234b0a8250476ec07a9d7e~mv2.jpg');
+                  background-size:cover;
+                  background-position:center;
+                  background-repeat:no-repeat;">
+          <div class="tag">Etiquette</div>
+          <div class="label">
+            <strong>Domaine du Bois Joly</strong>
+            <span>Création . Impression</span>
+          </div>
+        </div></a>
+      </div>
+      
+      
+      
+      <div class="project">
+        <a href="https://www.agencepapaye.fr/projets-papaye/fidso" target="_blank">
+        <div class="project-bg" 
+        style="background-image:url('https://static.wixstatic.com/media/0e5ae9_21e749a035bc4311b4a1a80fb3c75527~mv2.jpg');
+                  background-size:cover;
+                  background-position:center;
+                  background-repeat:no-repeat;">
+          <div class="tag">Print</div>
+          <div class="label">
+            <strong>Fidso</strong>
+            <span>Catalogue . Affiche . Flyer</span>
+          </div>
+        </div></a>
+      </div>
+    </div>
+  </div>
+
+  <!-- SLIDE 7 — ÉQUIPE -->
+  <div class="slide" id="slide-7">
+  <div class="section-label slide-content">L'équipe</div>
+  <h2 class="slide-content">Qui sont les Papayous</h2>
+
+<div class="team slide-content">
+  <div class="member">
+    <div class="avatar"
+         style="background-image: url('https://static.wixstatic.com/media/0e5ae9_0ec1956590634b03856aaf5af01103c7~mv2.png');
+                background-size: cover;
+                background-position: center;
+                background-repeat: no-repeat;">
+    </div>
+    <div class="name">Sébastien FLÉCHEAU</div>
+    <div class="role">Directeur<br>Créatif / Artistique</div>
+  </div>
+
+  <div class="member">
+    <div class="avatar"
+         style="background-image: url('https://static.wixstatic.com/media/0e5ae9_00fbe69f62b448508fac3e17ba39f1a5~mv2.png');
+                background-size: cover;
+                background-position: center;
+                background-repeat: no-repeat;">
+     </div>
+      <div class="name">Bertrand GABORIT</div>
+      <div class="role">Directeur<br>Stratégie / Conseil</div>
+    </div>
+  </div>
+<br>
+<br>
+<span class="phrase-main slide-content">On est deux. Et alors ?</span>
+<span class="phrase slide-content">Les meilleurs recettes n'ont pas besoin d'une brigade entière. Chez PAPAYE, vous parlez directement aux gens qui font, c'est une volonté et ça change tout.</span>
+</div>
+
+  <!-- SLIDE 8 — VALEURS -->
+  <div class="slide" id="slide-8">
+    <div class="section-label slide-content">Ce qui nous guide</div>
+    <h2 class="slide-content">Nos valeurs,<br>nos engagements</h2>
+    <div class="values slide-content">
+      <div class="value">
+        <span class="emoji"><img src="https://static.wixstatic.com/shapes/0e5ae9_d3ceecb5a23f496da3b8d67625bcc223.svg" width="100px" alt="" /></span>
+        <h3>Local d'abord</h3>
+        <p>On aurait pu s’installer ailleurs. On a choisi Vertou. Parce que la meilleure com, elle pousse là où on connaît le sol.</p>
+      </div>
+      <div class="value">
+        <span class="emoji"><img src="https://static.wixstatic.com/shapes/0e5ae9_7b9aeafb940e4554b7c25b555d1edd00.svg" width="100px" alt="" /></span>
+        <h3>Animé d'une même passion</h3>
+        <p>Tout commence par une évocation. Un mot, une intention, une émotion. C’est là que PAPAYE prend racine.</p>
+      </div>
+      <div class="value">
+        <span class="emoji"><img src="https://static.wixstatic.com/shapes/0e5ae9_2641838946d043729b0f5fdb4c7cb32d.svg" width="100px" alt="" /></span>
+        <h3>Transparence</h3>
+        <p>On ne prend pas le melon et on ne vous cache rien. La transparence, ce n’est pas une valeur qu’on affiche sur un mur. C’est la façon dont on vous parle dès le premier rendez-vous avec franchise, clarté et respect.</p>
+      </div>
+      <div class="value">
+        <span class="emoji"><img src="https://static.wixstatic.com/shapes/0e5ae9_2abc8a365ef64f2693ee3b3eaa213cad.svg" width="100px" alt="" /></span>
+        <h3>Résultats concrets</h3>
+        <p>Les jolies choses qui ne servent à rien, très peu pour nous. Chez PAPAYE, chaque idée créative est pensée pour avoir un impact réel sur votre activité.</p>
+      </div>
+    </div>
+  </div>
+
+<!-- SLIDE 9 — CLIENTS -->
+<div class="slide" id="slide-9">
+  <div class="slide-9-inner">
+    <div class="section-label slide-content fade-up delay-1">Ils nous font confiance</div>
+    <h2 class="slide-content fade-up delay-2">Les fruits de notre verger</h2>
+
+    <!-- Choisir la taille ici : size-sm / size-md / size-lg / size-xl -->
+<div class="clients-grid size-md slide-content fade-up delay-3">
+     
+      <div class="client-card">
+        <img src="https://static.wixstatic.com/media/0e5ae9_658129f7243040c1befdc7879ab75931~mv2.jpg" alt="Domaine du Bois Joly">
+      </div>
+
+      <div class="client-card">
+        <img src="https://static.wixstatic.com/media/0e5ae9_429a8ae5d50d42e5a50fb0b86333e019~mv2.jpg" alt="ACO / 24h du Mans">
+      </div>
+
+      <div class="client-card">
+        <img src="https://static.wixstatic.com/media/0e5ae9_0c228c2d64bb4acfa2e528b639fa9655~mv2.jpg" alt="Open Learn">
+      </div>
+
+      <div class="client-card">
+        <img src="https://static.wixstatic.com/media/0e5ae9_c9e072da0f7b4252872e115c94b25482~mv2.jpg" alt="Hôtel Punta Lara">
+      </div>
+
+      <div class="client-card">
+        <img src="https://static.wixstatic.com/media/0e5ae9_fc0260e3ce044eb5a5a46181ba2d5b15~mv2.jpg" alt="Bioparc">
+      </div>
+
+      <div class="client-card">
+        <img src="https://static.wixstatic.com/media/0e5ae9_c3c40a67e20e4e638576f7e013362be4~mv2.jpg" alt="Breiz'Hab">
+      </div>
+
+      <div class="client-card">
+        <img src="https://static.wixstatic.com/media/0e5ae9_8fe0d089b24e4a909192088879900de2~mv2.jpg" alt="ISRA">
+      </div>
+
+      <div class="client-card">
+        <img src="https://static.wixstatic.com/media/0e5ae9_dabc5147e3f74808a5497a029d8fa838~mv2.jpg" alt="FITSO Or">
+      </div>
+    </div>
+
+    <div class="testimonial premium-testimonial slide-content fade-up delay-4">
+      <blockquote>
+        “J’ai fait appel à Papaye pour la création de mon site web et de mon identité visuelle et je suis très satisfait du résultat. L’équipe a su comprendre mon activité et traduire mes idées en un site clair, professionnel et cohérent. J’ai particulièrement apprécié leur écoute et leurs conseils tout au long du projet. Ils m’ont aidé à structurer ma communication, ce qui a été très précieux pour moi. Je recommande sans hésiter cette agence pour leur sérieux et leur accompagnement.”
+      </blockquote>
+      <cite>— Bertrand GOAPPER, Gérant d'OpenLearn</cite>
+    </div>
+  </div>
+</div>
+
+  <!-- SLIDE 10 — CTA FINAL -->
+  <div class="slide" id="slide-10">
+    <div class="glow"></div>
+    <h2 class="slide-content">Prêt à passer à <em>l'action</em> ?</h2>
+    <p class="slide-content">Une idée, un projet, une ambition. Rencontrons-nous et faisons mûrir tout ça ensemble.</p>
+    <div class="contacts slide-content">
+      <a class="contact-btn primary" href="mailto:team@agencepapaye.fr">
+        <span>✉</span> team@agencepapaye.fr
+      </a>
+      <a class="contact-btn secondary" href="tel:+33240809943">
+        <span>📞</span> 02 40 80 99 43
+      </a>
+     <a class="contact-btn secondary" href="https://www.agencepapaye.fr" target="_blank">
+  <span>🌐</span> www.agencepapaye.fr
+</a>
+    </div>
+    <div class="address slide-content">
+      📍 <span>Vertou</span>, Loire-Atlantique (44)
+    </div>
+  </div>
+
+</div>
+
+<!-- Navigation -->
+<nav class="nav" id="nav">
+  <button class="nav-btn" id="prev">←</button>
+  <div id="dots"></div>
+  <button class="nav-btn" id="next">→</button>
+</nav>
+
+<script>
+  let current = 0;
+  const total = 10;
+  let transitioning = false;
+
+  const slides = document.querySelectorAll('.slide');
+  const progress = document.getElementById('progress');
+  const counter = document.getElementById('counter');
+  const dotsContainer = document.getElementById('dots');
+  const cursor = document.getElementById('cursor');
+
+  for (let i = 0; i < total; i++) {
+    const dot = document.createElement('div');
+    dot.className = 'dot' + (i === 0 ? ' active' : '');
+    dot.addEventListener('click', () => goTo(i));
+    dotsContainer.appendChild(dot);
+  }
+
+  function updateUI() {
+    progress.style.width = ((current + 1) / total * 100) + '%';
+    counter.textContent = String(current + 1).padStart(2, '0') + ' / ' + String(total).padStart(2, '0');
+    document.querySelectorAll('.dot').forEach((d, i) => {
+      d.classList.toggle('active', i === current);
+    });
+  }
+
+  function goTo(index) {
+    if (transitioning || index === current) return;
+    transitioning = true;
+
+    const from = slides[current];
+    const to = slides[index];
+
+    from.classList.remove('active');
+    from.classList.add('exit');
+    setTimeout(() => from.classList.remove('exit'), 700);
+
+    to.classList.add('active');
+    current = index;
+    updateUI();
+
+    setTimeout(() => transitioning = false, 700);
+  }
+
+  function next() { if (current < total - 1) goTo(current + 1); }
+  function prev() { if (current > 0) goTo(current - 1); }
+
+  document.getElementById('next').addEventListener('click', next);
+  document.getElementById('prev').addEventListener('click', prev);
+
+  document.addEventListener('keydown', (e) => {
+    if (e.key === 'ArrowRight' || e.key === 'ArrowDown' || e.key === ' ') {
+      e.preventDefault();
+      next();
+    }
+    if (e.key === 'ArrowLeft' || e.key === 'ArrowUp') {
+      e.preventDefault();
+      prev();
+    }
+  });
+
+
+  let touchStartX = 0;
+  document.addEventListener('touchstart', (e) => touchStartX = e.touches[0].clientX);
+  document.addEventListener('touchend', (e) => {
+    const diff = touchStartX - e.changedTouches[0].clientX;
+    if (Math.abs(diff) > 50) diff > 0 ? next() : prev();
+  });
+
+  document.addEventListener('mousemove', (e) => {
+    cursor.style.left = e.clientX + 'px';
+    cursor.style.top = e.clientY + 'px';
+  });
+
+  updateUI();
+</script>
+</body>
+</html>
